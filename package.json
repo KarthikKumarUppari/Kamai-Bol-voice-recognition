@@ -1,0 +1,23 @@
+{
+  "name": "kamai-bol",
+  "version": "1.0.0",
+  "description": "Voice-first earnings and expense tracker for India's gig workers. Speak your day, hear your real take-home.",
+  "main": "server.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:e2e": "node tests/e2e/run-e2e.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^31.0.1"
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1a2b">
+  <meta name="description" content="Kamai Bol: speak your day's earnings and expenses, hear your real take-home.">
+  <title>कमाई बोल · Kamai Bol</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="IDLE" data-mode="idle">
+  <header>
+    <div class="brand-row">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
+      <div class="brand">
+        <h1>कमाई बोल <span class="en">Kamai Bol</span></h1>
+        <p data-ui="tagline"></p>
+      </div>
+      <div id="today" class="today-date"></div>
+    </div>
+    <div id="langs" class="langs" role="radiogroup" aria-label="Language"></div>
+    <div class="driving" data-ui="driving" role="note"></div>
+  </header>
+
+  <main>
+    <section class="summary" aria-live="polite">
+      <div class="scard"><div class="slabel" data-ui="earned"></div><div id="inc" class="snum">₹0</div></div>
+      <div class="scard"><div class="slabel" data-ui="spent"></div><div id="exp" class="snum exp">₹0</div></div>
+      <div class="scard take"><div class="slabel" data-ui="takeHome"></div><div id="net" class="snum">₹0</div></div>
+    </section>
+
+    <section class="talk">
+      <div id="bubble" class="bubble" aria-live="polite"></div>
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <button id="mic" class="mic" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <div class="status"><span id="statusText"></span><span id="noisy" class="noisy" hidden>🔇 <span data-ui="noisy"></span></span></div>
+    </section>
+
+    <section id="cards" class="cards" hidden aria-live="polite"></section>
+
+    <div id="quick" class="chips"></div>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <section id="fallback" class="fallback" hidden>
+      <h2 data-ui="fbTitle"></h2>
+      <div class="fb-label" data-ui="fbPlatform"></div>
+      <div id="fbPlatforms" class="fb-plats"></div>
+      <label class="fb-field"><span data-ui="fbEarned"></span><input id="fbEarned" type="number" inputmode="numeric" min="0" step="1"></label>
+      <label class="fb-field"><span data-ui="fbFuel"></span><input id="fbFuel" type="number" inputmode="numeric" min="0" step="1"></label>
+      <label class="fb-field"><span data-ui="fbCancels"></span><input id="fbCancels" type="number" inputmode="numeric" min="0" step="1"></label>
+      <button id="fbSave" class="big-btn" type="button" data-ui="fbSave"></button>
+    </section>
+
+    <section class="panel">
+      <h2 data-ui="recent"></h2>
+      <ul id="recent" class="recent"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 data-ui="platformTitle"></h2>
+      <table id="platTable" class="mini"></table>
+      <p id="platNote" class="small" data-ui="platNote"></p>
+      <h2 data-ui="breakdown"></h2>
+      <div id="catBars" class="catbars"></div>
+    </section>
+
+    <form id="typeForm" class="typebox" autocomplete="off">
+      <label for="typeInput" data-ui="typeLabel"></label>
+      <div class="row">
+        <input id="typeInput" type="text" data-ui-ph="typePh" enterkeyhint="send">
+        <button type="submit" data-ui="send"></button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p class="small" data-ui="privacy"></p>
+    <p id="sampleNote" class="small" data-ui="sampleNote" hidden></p>
+    <div class="foot-actions">
+      <button id="btnExportJson" type="button" class="link" data-ui="exportJson"></button>
+      <button id="btnExportCsv" type="button" class="link" data-ui="exportCsv"></button>
+      <button id="btnSample" type="button" class="link" data-ui="loadSample"></button>
+      <button id="btnDelete" type="button" class="link danger" data-ui="deleteAll"></button>
+    </div>
+  </footer>
+
+  <div id="stmt" class="stmt" hidden>
+    <div class="stmt-card" role="dialog" aria-modal="true" aria-labelledby="stmtTitle">
+      <h2 id="stmtTitle"></h2>
+      <div id="stmtBody"></div>
+      <p id="stmtNote" class="stmt-note"></p>
+      <div class="stmt-actions">
+        <button id="stmtPrint" type="button" class="big-btn" data-ui="print"></button>
+        <button id="stmtCsv" type="button" class="big-btn ghost" data-ui="exportCsv"></button>
+        <button id="stmtClose" type="button" class="big-btn ghost" data-ui="close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/conversation.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
